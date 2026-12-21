@@ -1,6 +1,8 @@
 
 # Gemini API Integration Reference (Locked Design)
 
+> **⛔ Project retired (21 Dec 2026)**: The hosted app and its Google Cloud project have been deleted. The deployment sections below are kept for reference only.
+
 ## 🔐 AUTHENTICATION REQUIRED
 
 **IMPORTANT**: As of September 2025, all API endpoints require authentication. Users must log in with a valid player code before accessing any AI features.
@@ -78,6 +80,7 @@
 - Always test both stats and image generation after any change.
 
 ## Recent Development History
+* ⛔ **Project Retired** - Deleted the Google Cloud project and took the live site offline (Dec 2026)
 * ✅ **UAT Environment Removed** - Deleted the UAT Cloud Run service, domain mapping, secrets, images and storage bucket, plus the UAT scripts and config; test locally before production (Dec 2026)
 * ✅ **Google Cloud Cleanup** - Removed the unused `wildwood-backend` and `wildwood-frontend` Cloud Run services, their `wildwood` image repository, and old API keys (Dec 2026)
 * ✅ **Playwright E2E Tests** - Auth, Design Mode and Agent Mode suites with mocked APIs and visual snapshots; see `e2e/README.md` (Mar 2026)
@@ -138,16 +141,14 @@
 * **Frontend**: React + TypeScript + Tailwind CSS (Port 8088)
 * **Backend**: Express.js + Node.js (Port 3001)
 * **AI Integration**: Google Gemini API (`@google/genai`)
-* **Production Deployment**: Google Cloud Run (europe-north1 region)
+* **Production Deployment**: None (previously Google Cloud Run, europe-north1)
 * **Development**: Docker support for local development
 
 ### Production Status
-* **Checked**: 21 Dec 2026
-* **Production**: https://toptrumps.themathers.ch - last deployed 21 Dec 2025, before Agent Mode was added
-* **Health Status**: ✅ Cloud Run service reports Ready
-* **Storage**: ✅ Google Cloud Storage integrated
-* **Security**: ✅ API keys managed via Google Secret Manager
-* **Performance**: ✅ Auto-scaling 0-10 instances
+* **Status**: ⛔ Project retired on 21 Dec 2026; nothing is deployed
+* **Google Cloud**: The `whispers-of-the-wildwood` project was deleted, including the site, storage, secrets and container images
+* **Deploying again**: Needs a new Google Cloud project, storage bucket and secrets; the deploy scripts still point at the deleted project
+* **Agent Mode**: Never released to production
 
 ### Completed Issues
 * ✅ **Initial Preview Image Fixed** - Example images now included in production container
@@ -157,7 +158,6 @@
 * ✅ **Cloud Storage** - Persistent storage for generated content
 
 ### Future Enhancements
-* Deploy Agent Mode (v1.9.0) to production
 * Add unit and integration tests
 * Implement stats caching to reduce AI API calls
 * Performance analytics and usage tracking
@@ -204,11 +204,11 @@
 * **Environment**: Dotenv for API key management
 * **Containerization**: Docker with optimized builds
 
-### Deployment
+### Deployment (historical)
 * **Production Platform**: Google Cloud Run
 * **Region**: europe-north1 
 * **Project**: whispers-of-the-wildwood
-* **Service Name**: `ai-top-trumps-card-generator` - the only Cloud Run service in this project; there is no UAT environment
+* **Service Name**: `ai-top-trumps-card-generator`
 * **Runtime Service Account**: `github-actions@whispers-of-the-wildwood.iam.gserviceaccount.com`
 * **Container Images**: `gcr.io/whispers-of-the-wildwood/ai-top-trumps-card-generator`
 * **Deployment Scripts**: 
@@ -224,7 +224,7 @@
 4. Image optimization and display with proper aspect ratios
 5. Rarity assignment with weighted randomization
 
-## 🚀 Deployment Management
+## 🚀 Deployment Management (historical)
 
 ### Deployment Script Reference
 The project uses explicit environment naming to prevent deployment confusion:

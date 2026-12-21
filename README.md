@@ -4,7 +4,7 @@
 
 A state-of-the-art AI-powered web application that generates professional-quality Top Trumps-style trading cards. Harness the power of Google's Gemini AI to create unique themes, balanced statistics, and stunning artwork for your custom card collections.
 
-🌐 **[Live Demo - Try it now!](https://ai-top-trumps-card-generator-50477513015.europe-north1.run.app)**
+> **📦 Project retired (December 2026)**: The hosted version has been shut down. The code can still be run locally with your own Gemini API key.
 
 > **🔐 Authentication Required**: The application now requires a player code to access all features. This ensures secure usage and prevents unauthorized access to AI services.
 
@@ -113,7 +113,7 @@ flowchart TD
 The application is production-ready and deployed on Google Cloud Run.
 
 ### Current Production Deployment
-- **Live URL**: https://ai-top-trumps-card-generator-50477513015.europe-north1.run.app
+- **Status**: Shut down in December 2026
 - **Platform**: Google Cloud Run (europe-north1)
 - **Project**: whispers-of-the-wildwood
 - **Auto-scaling**: 0-10 instances based on demand
