@@ -10,7 +10,6 @@
     "build": "vite build",
     "start": "node server/server.js",
     "preview": "vite preview",
-    "deploy:uat": "./deploy-uat.sh",
     "deploy:prod": "./deploy-prod.sh",
     "deploy:prod:emergency": "./deploy-simple-prod.sh"
   },

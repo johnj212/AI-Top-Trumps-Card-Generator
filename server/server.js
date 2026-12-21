@@ -50,7 +50,6 @@ try {
       ? process.env.ALLOWED_ORIGINS.split(',')
       : [
           'https://ai-top-trumps-card-generator-50477513015.europe-north1.run.app',
-          'https://ai-top-trumps-card-generator-uat-50477513015.europe-north1.run.app',
           'http://localhost:8088',
           'http://localhost:8089',
           'http://localhost:3001'
@@ -106,8 +105,8 @@ try {
     console.log('🏠 Dev storage static path:', devStoragePath);
   }
 
-  // Serve built frontend in production and UAT
-  if (process.env.NODE_ENV === 'production' || process.env.NODE_ENV === 'uat') {
+  // Serve built frontend in production
+  if (process.env.NODE_ENV === 'production') {
     const distPath = path.join(__dirname, '..', 'dist');
     app.use(express.static(distPath));
     console.log('📦 Static files path:', distPath);
@@ -557,7 +556,7 @@ app.get('/api/storage/health', async (req, res) => {
       // Development environment - no special requirements
       healthCheck.checks.environment = { status: 'pass', message: 'Development environment - no special requirements' };
     } else {
-      // Production/UAT environment - check required variables
+      // Production environment - check required variables
       const requiredVars = ['STORAGE_BUCKET'];
       const missingVars = requiredVars.filter(varName => !process.env[varName]);
       
@@ -703,7 +702,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 // Catch all handler for React Router (must be after all API routes)
-if (process.env.NODE_ENV === 'production' || process.env.NODE_ENV === 'uat') {
+if (process.env.NODE_ENV === 'production') {
   app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, '..', 'dist', 'index.html'));
   });

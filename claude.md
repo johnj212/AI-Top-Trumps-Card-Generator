@@ -15,7 +15,7 @@
 ## Backend API Contract
 
 - All Gemini API calls are made from the backend (`server/server.js`).
-- The backend exposes a single endpoint: `/api/generate` (PROTECTED - requires authentication).
+- Design Mode uses `/api/generate`; Agent Mode uses `/api/agent/chat` (both PROTECTED - require authentication). The contract below covers `/api/generate`.
 - Requests must include:
     - `Authorization: Bearer <jwt-token>` header (REQUIRED)
     - `prompt`: The prompt string for Gemini.
@@ -78,6 +78,10 @@
 - Always test both stats and image generation after any change.
 
 ## Recent Development History
+* ✅ **UAT Environment Removed** - Deleted the UAT Cloud Run service, domain mapping, secrets, images and storage bucket, plus the UAT scripts and config; test locally before production (Dec 2026)
+* ✅ **Google Cloud Cleanup** - Removed the unused `wildwood-backend` and `wildwood-frontend` Cloud Run services, their `wildwood` image repository, and old API keys (Dec 2026)
+* ✅ **Playwright E2E Tests** - Auth, Design Mode and Agent Mode suites with mocked APIs and visual snapshots; see `e2e/README.md` (Mar 2026)
+* ✅ **iPhone Agent Mode Fixes** - Responsive chat height, `100dvh` viewport, and Return key submits (Mar 2026)
 * ✅ **Agent Mode Reliability & Cost Tracking (v1.9.0)** - Merged tools into atomic `generate_and_save_card`, direct stats passing, retry logic, structured telemetry with USD cost estimation (Mar 2026)
 * ✅ **Agent Mode Structured Telemetry** - OpenTelemetry-aligned event logging: session start/complete, tool start/done/error, per-iteration LLM response with token counts (Mar 2026)
 * ✅ **Agent Mode SSE Streaming** - Real-time Server-Sent Events for tool progress, `card_complete`, `done`, and `error` events (Mar 2026)
@@ -138,8 +142,9 @@
 * **Development**: Docker support for local development
 
 ### Production Status
-* **Deployment Status**: ✅ Fully deployed and operational
-* **Health Status**: ✅ All systems healthy
+* **Checked**: 21 Dec 2026
+* **Production**: https://toptrumps.themathers.ch - last deployed 21 Dec 2025, before Agent Mode was added
+* **Health Status**: ✅ Cloud Run service reports Ready
 * **Storage**: ✅ Google Cloud Storage integrated
 * **Security**: ✅ API keys managed via Google Secret Manager
 * **Performance**: ✅ Auto-scaling 0-10 instances
@@ -152,10 +157,9 @@
 * ✅ **Cloud Storage** - Persistent storage for generated content
 
 ### Future Enhancements
-* Add comprehensive tests (unit, integration, e2e)
+* Deploy Agent Mode (v1.9.0) to production
+* Add unit and integration tests
 * Implement stats caching to reduce AI API calls
-* Implement API rate limiting and monitoring
-* Add user authentication and session management
 * Performance analytics and usage tracking
 * Card collection management system
 * Export functionality for high-resolution prints
@@ -204,12 +208,12 @@
 * **Production Platform**: Google Cloud Run
 * **Region**: europe-north1 
 * **Project**: whispers-of-the-wildwood
-* **Service Name**: ai-top-trumps-card-generator
+* **Service Name**: `ai-top-trumps-card-generator` - the only Cloud Run service in this project; there is no UAT environment
+* **Runtime Service Account**: `github-actions@whispers-of-the-wildwood.iam.gserviceaccount.com`
+* **Container Images**: `gcr.io/whispers-of-the-wildwood/ai-top-trumps-card-generator`
 * **Deployment Scripts**: 
   - `./deploy-prod.sh` - Production deployment with human-in-the-loop safeguards
   - `./deploy-simple-prod.sh` - Quick production deployment (no prompts)
-  - `./deploy-uat.sh` - UAT deployment with detailed logging
-  - `./deploy-simple-uat.sh` - Quick UAT deployment (streamlined)
 * **Environment Variables**: Managed via Google Secret Manager
 * **Storage**: Google Cloud Storage for images and card data
 
@@ -229,24 +233,18 @@ The project uses explicit environment naming to prevent deployment confusion:
 |--------|-------------------|---------|---------|-----------|--------------|
 | `./deploy-prod.sh` | Production | Safe deployment with confirmations | ✅ Yes | 2Gi RAM, 2 CPU | `ai-top-trumps-card-generator` |
 | `./deploy-simple-prod.sh` | Production | Quick deployment for CI/CD | ❌ No | 2Gi RAM, 2 CPU | `ai-top-trumps-card-generator` |
-| `./deploy-uat.sh` | UAT | Full deployment with logging | ✅ Yes | 1Gi RAM, 1 CPU | `ai-top-trumps-card-generator-uat` |
-| `./deploy-simple-uat.sh` | UAT | Streamlined deployment | ❌ No | 1Gi RAM, 1 CPU | `ai-top-trumps-card-generator-uat` |
 
 ### Environment Configuration
 - **Production**: 
   - NODE_ENV=production
   - Storage: `cards_storage-whispers-of-the-wildwood`
-  - Secret: `gemini-api-key`
-- **UAT**: 
-  - NODE_ENV=uat
-  - Storage: `cards_storage-uat-whispers-of-the-wildwood`
-  - Secret: `gemini-api-key-uat`
+  - Secrets: `gemini-api-key`, `jwt-secret`
 
 ### Deployment Best Practices
 1. **Always test in development first**: Test all changes thoroughly in local development environment before any deployment
-2. **Development → UAT → Production workflow**: Use `./deploy-uat.sh` before production deployments  
+2. **Development → Production workflow**: Run the app locally (`npm run dev`) and the E2E tests (`npx playwright test`) before production deployments
 3. **Use safe production deployment**: Use `./deploy-prod.sh` for important releases (includes confirmations)
-4. **Quick deployments for CI/CD**: Use `./deploy-simple-*` scripts for automated pipelines
+4. **Quick deployments for CI/CD**: Use `./deploy-simple-prod.sh` for automated pipelines
 5. **Never guess environment**: Script names explicitly indicate target environment
 6. **Verify functionality**: Test key features (card generation, storage, Card Library) after each deployment stage
 

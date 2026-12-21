@@ -75,9 +75,9 @@ if [ "$SKIP_PROMPTS" = true ]; then
     echo ""
 else
     echo -e "${BOLD}❓ Deployment Confirmation Required:${NC}"
-    read -p "Have you tested this deployment in UAT environment? (yes/no): " uat_tested
-    if [ "$uat_tested" != "yes" ]; then
-        echo -e "${RED}❌ Please test in UAT environment first using: ./deploy-uat.sh${NC}"
+    read -p "Have you tested this deployment locally? (yes/no): " locally_tested
+    if [ "$locally_tested" != "yes" ]; then
+        echo -e "${RED}❌ Please test locally first using: npm run dev${NC}"
         exit 1
     fi
 
