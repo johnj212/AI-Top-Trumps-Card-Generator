@@ -37,7 +37,7 @@ router.post('/login', async (req, res) => {
     // Set httpOnly cookie for secure token storage
     res.cookie('auth_token', token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production' || process.env.NODE_ENV === 'uat',
+      secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
       maxAge: 24 * 60 * 60 * 1000 // 24 hours
     });
@@ -130,7 +130,7 @@ router.post('/logout', async (req, res) => {
     // Clear the auth cookie
     res.clearCookie('auth_token', {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production' || process.env.NODE_ENV === 'uat',
+      secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax'
     });
 
